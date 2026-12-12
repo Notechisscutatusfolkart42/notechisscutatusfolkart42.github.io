@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>solana-alpenglow-tracker-2026 - Track Solana's Alpenglow Upgrade Live</title>
+<meta name="description" content="solana-alpenglow-tracker-2026 is a desktop dashboard for tracking the Solana Alpenglow upgrade — finality times, TPS, and network health in real time. Download for Windows and start monitoring in minutes.">
+<meta name="keywords" content="alpenglow, alpenglow-tracker, sol, solana-alpenglow, solana-memecoin-sniper-bot, solana-programmable, solana-tracker, solana-transactions, solanamevbot, solana dashboard, finality times, TPS monitor">
+<meta name="author" content="solana-alpenglow-tracker-2026">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://github.com/Notechisscutatusfolkart42/solana-alpenglow-tracker-2026">
+<meta property="og:type" content="website">
+<meta property="og:title" content="solana-alpenglow-tracker-2026 - Track Solana's Alpenglow Upgrade Live">
+<meta property="og:description" content="A desktop dashboard for tracking the Solana Alpenglow upgrade — finality times, TPS, and network health in real time.">
+<meta property="og:url" content="https://github.com/Notechisscutatusfolkart42/solana-alpenglow-tracker-2026/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="solana-alpenglow-tracker-2026 - Track Solana's Alpenglow Upgrade Live">
+<meta name="twitter:description" content="Desktop dashboard for tracking the Solana Alpenglow upgrade — finality times, TPS, and network health in real time.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f6f7fb;
+    color: #1c1e26;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 24px 80px 24px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(23, 25, 40, 0.07);
+    padding: 32px 32px;
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px 0;
+    color: #12131a;
+  }
+  h2 {
+    font-size: 1.35rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px 0;
+    color: #12131a;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 22px 0 8px 0;
+    color: #23252f;
+  }
+  p {
+    margin: 0 0 16px 0;
+    font-size: 1rem;
+    color: #3b3e4c;
+  }
+  ul, ol {
+    margin: 0 0 16px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 9px;
+    color: #3b3e4c;
+  }
+  a { color: #6d28d9; }
+  .badge-wrap {
+    text-align: center;
+    margin: 8px 0 6px 0;
+  }
+  .badge {
+    display: inline-block;
+    padding: 18px 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 55%, #f59e0b 100%);
+    color: #ffffff !important;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.32);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(124, 58, 237, 0.42);
+  }
+  .badge-note {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #6b6f80;
+  }
+  .btn {
+    display: inline-block;
+    padding: 15px 34px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.4);
+  }
+  .center { text-align: center; }
+  .callout {
+    background: #f3f0ff;
+    border-left: 4px solid #7c3aed;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 0.97rem;
+    color: #3b3e4c;
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 0;
+    list-style: none;
+  }
+  .tag-list li {
+    background: #eef1f8;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.83rem;
+    color: #4b4f63;
+    margin: 0;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.87rem;
+    color: #7a7e90;
+    margin-top: 36px;
+  }
+  @media (max-width: 600px) {
+    .page { padding: 24px 14px 60px 14px; }
+    .card { padding: 22px 18px; border-radius: 12px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.18rem; }
+    .badge { padding: 15px 24px; font-size: 1rem; width: 100%; }
+    .btn { width: 100%; padding: 15px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="card">
+    <h1>🪂 solana-alpenglow-tracker-2026 - Watch Solana's Alpenglow Upgrade Live</h1>
+
+    <div class="badge-wrap">
+      <a class="badge" href="https://github.com/Notechisscutatusfolkart42/solana-alpenglow-tracker-2026/releases" target="_blank" rel="noopener">⬇️ Get the Latest Version</a>
+      <span class="badge-note">Free download · Windows desktop app · No account required</span>
+    </div>
+
+    <p style="margin-top:26px;">solana-alpenglow-tracker-2026 is a desktop dashboard built for anyone who wants to keep an eye on the Solana Alpenglow upgrade without digging through block explorers or command-line tools. It puts the numbers that matter — finality times, transactions per second, and overall network health — onto a single clean screen that updates in real time.</p>
+
+    <p>You do not need to know how to code. You do not need to configure servers or wallets. You download one file, double-click it, and the dashboard opens with live data already flowing. Whether you are a curious trader, a validator watcher, or simply someone following Solana's roadmap, this tool turns raw network metrics into something you can read at a glance.</p>
+  </div>
+
+  <div class="card">
+    <h2>🚀 What This Dashboard Does</h2>
+    <p>Solana's Alpenglow upgrade changes how the network reaches agreement on transactions, which directly affects how quickly a transaction becomes final. That is a big deal, but the change is hard to feel from the outside. This tracker makes it visible.</p>
+    <p>Instead of guessing, you open the app and see:</p>
+    <ul>
+      <li><strong>Finality times</strong> — how long it currently takes for a transaction to become irreversible, shown as a live number and as a rolling history so you can spot a slowdown the moment it starts.</li>
+      <li><strong>Transactions per second (TPS)</strong> — real throughput, not a marketing figure, updating continuously so you can tell a busy period from a quiet one.</li>
+      <li><strong>Network health</strong> — a simple summary of whether the chain is behaving normally, with clear indicators when something drifts.</li>
+      <li><strong>Transaction activity</strong> — a running view of what the network is actually doing, useful for understanding patterns across the day.</li>
+    </ul>
+    <p>Everything is presented in plain language. There are no raw logs to parse and no terminal output to interpret. If a number is good, it looks good. If something changes, you notice it.</p>
+  </div>
+
+  <div class="card">
+    <h2>✨ Key Features</h2>
+
+    <h3>Live, Continuous Updates</h3>
+    <p>The dashboard refreshes on its own. Leave it open in the background while you work and glance at it whenever you want. There is no manual refresh button to remember and no stale data to worry about.</p>
+
+    <h3>Built for Reading, Not Decoding</h3>
+    <p>Large numbers, clear labels, and colour cues designed for people who are not network engineers. Charts show trends over time so a single slow moment does not look like a disaster.</p>
+
+    <h3>Lightweight Desktop App</h3>
+    <p>It runs as a normal Windows program. No browser tabs left open, no background services installed, no admin permissions requested. Close it when you are done.</p>
+
+    <h3>Private by Design</h3>
+    <p>The tracker only reads publicly available network information. It does not ask for wallet keys, seed phrases, logins, or payment details, and it does not need them to work.</p>
+
+    <h3>Always Current</h3>
+    <p>The Alpenglow rollout is still evolving. New releases of the tracker are published regularly as the network matures, and updating is as simple as downloading the newest version from the same page.</p>
+  </div>
+
+  <div class="card">
+    <h2>⬇️ Download and Run on Windows</h2>
+    <p>Getting started takes a couple of minutes and requires no technical knowledge.</p>
+
+    <p><strong>Step 1 — Open the download page.</strong> Visit this link to download the application:</p>
+
+    <p class="center" style="margin:22px 0;">
+      <a class="btn" href="https://github.com/Notechisscutatusfolkart42/solana-alpenglow-tracker-2026/releases" target="_blank" rel="noopener">Download solana-alpenglow-tracker-2026</a>
+    </p>
+
+    <p><strong>Step 2 — Choose the newest release.</strong> The page lists all versions, with the most recent at the top. Pick the latest one so you get the current set of features and the most accurate readings.</p>
+
+    <p><strong>Step 3 — Download the Windows file.</strong> On the release page, select the file intended for Windows and let it finish downloading. The file will land in your normal Downloads folder.</p>
+
+    <p><strong>Step 4 — Run the application.</strong> Double-click the downloaded file. If Windows shows a blue "Windows protected your PC" message, click <em>More info</em> and then <em>Run anyway</em> — this is the standard prompt for newly published software and does not mean anything is wrong.</p>
+
+    <p><strong>Step 5 — Watch the dashboard come to life.</strong> The window opens and begins showing finality times, TPS, and network health within a few seconds. No setup wizard, no configuration screens, no sign-in.</p>
+
+    <div class="callout">
+      <strong>A quick note on updates:</strong> when a new version appears on the releases page, download it the same way and run it as usual. Your previous copy can be deleted once the new one opens correctly.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💻 System Requirements</h2>
+    <p>The tracker is designed to run on ordinary everyday computers rather than specialist hardware.</p>
+    <ul>
+      <li><strong>Operating system:</strong> Windows 10 or Windows 11 (64-bit)</li>
+      <li><strong>Processor:</strong> Any modern dual-core processor or better</li>
+      <li><strong>Memory:</strong> 4 GB of RAM minimum, 8 GB recommended</li>
+      <li><strong>Storage:</strong> Around 250 MB of free space</li>
+      <li><strong>Display:</strong> 1280 × 720 or higher for the full dashboard layout</li>
+      <li><strong>Connection:</strong> A stable internet connection, since all readings come from live network data</li>
+    </ul>
+    <p>If your computer can run a modern web browser comfortably, it can run this dashboard.</p>
+  </div>
+
+  <div class="card">
+    <h2>🖥️ A Short Tour of the Screen</h2>
+    <p>When the app opens you will see three main areas.</p>
+    <p><strong>Finality panel.</strong> This sits at the top and shows the current time to finality in clear numbers, with a small history line beneath it. Watching that line over an hour tells you more about network behaviour than any single reading ever could.</p>
+    <p><strong>Throughput panel.</strong> The transactions-per-second figure updates continuously, and the graph behind it shows the shape of activity across recent minutes. Peaks and lulls become obvious.</p>
+    <p><strong>Health summary.</strong> A compact status area that answers the question "is the network fine right now?" without requiring you to interpret anything else on screen.</p>
+    <p>Nothing on the dashboard needs to be clicked to start working. Data appears on its own and stays fresh for as long as the window is open.</p>
+  </div>
+
+  <div class="card">
+    <h2>🛠️ Troubleshooting Basics</h2>
+
+    <h3>The dashboard shows no numbers</h3>
+    <p>Check that your internet connection is working, then close and reopen the app. Network data cannot load while you are offline or behind a restrictive firewall.</p>
+
+    <h3>Windows will not run the file</h3>
+    <p>This is almost always the standard SmartScreen prompt for new software. Click <em>More info</em>, then <em>Run anyway</em>. If your antivirus quarantines the file, restore it from the antivirus history and allow it.</p>
+
+    <h3>The window opens but is blank</h3>
+    <p>Give it a few seconds on first launch. If it stays blank, close the app completely and open it again. Restarting your computer resolves most one-off display glitches.</p>
+
+    <h3>Some readings look out of date</h3>
+    <p>Confirm you are running the newest release. Older versions may not reflect the current state of the Alpenglow rollout, and updating is the fastest fix.</p>
+  </div>
+
+  <div class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+
+    <h3>Do I need a Solana wallet to use this?</h3>
+    <p>No. The tracker only displays public network information. It never connects to a wallet and never asks for one.</p>
+
+    <h3>Is it free?</h3>
+    <p>Yes. Download it from the releases page and use it as much as you like.</p>
+
+    <h3>Does it trade or send transactions for me?</h3>
+    <p>No. It is a monitoring dashboard. It observes the network and reports what it sees; it does not touch your funds and does not place orders.</p>
+
+    <h3>Can I leave it open all day?</h3>
+    <p>Yes. It is lightweight and designed to run in the background for long stretches. Close it whenever you like.</p>
+
+    <h3>Will it work on a Mac or Linux machine?</h3>
+    <p>The download instructions here cover Windows. Check the releases page for other builds before trying a different operating system.</p>
+
+    <h3>How often is it updated?</h3>
+    <p>New releases are published as the Alpenglow upgrade progresses. Bookmark the releases page and check back occasionally.</p>
+  </div>
+
+  <div class="card">
+    <h2>🔐 Privacy and Safety</h2>
+    <p>The tracker reads publicly available network data and displays it. It does not collect personal information, does not require registration, and does not ask for wallet credentials, seed phrases, or payment details at any point.</p>
+    <p>Only download the application from the official releases page listed on this page. Copies obtained from anywhere else may not be the real thing.</p>
+  </div>
+
+  <div class="card">
+    <h2>📦 Topics</h2>
+    <ul class="tag-list">
+      <li>alpenglow</li>
+      <li>alpenglow-tracker</li>
+      <li>sol</li>
+      <li>solana-alpenglow</li>
+      <li>solana-memecoin-sniper-bot</li>
+      <li>solana-programmable</li>
+      <li>solana-tracker</li>
+      <li>solana-transactions</li>
+      <li>solanamevbot</li>
+    </ul>
+  </div>
+
+  <footer>
+    solana-alpenglow-tracker-2026 · Desktop dashboard for the Solana Alpenglow upgrade
+  </footer>
+
+</div>
+</body>
+</html>
